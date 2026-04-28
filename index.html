@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ministério Ágape - App Oficial</title>
+    <style>
+        :root {
+            --chama-amarelo: #FFD700;
+            --chama-laranja: #FF8C00;
+            --chama-vermelho: #FF4500;
+            --fundo: linear-gradient(135deg, #1a0a00 0%, #4a1a00 50%, #7a2e00 100%);
+            --btn-gradiente: linear-gradient(135deg, #FFD700, #FF8C00, #FF4500);
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+        body {
+            background: var(--fundo);
+            background-attachment: fixed;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        #app-container {
+            width: 100%;
+            max-width: 600px;
+            min-height: 100vh;
+            background: rgba(0, 0, 0, 0.3);
+            padding-bottom: 50px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(180deg, var(--chama-amarelo), var(--chama-vermelho));
+            border-radius: 0 0 40px 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+        }
+
+        .header img { width: 110px; height: 110px; border-radius: 50%; border: 4px solid #fff; margin-bottom: 10px; object-fit: cover; }
+
+        .grid-menu { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 15px; }
+
+        .btn-nav {
+            background: var(--btn-gradiente);
+            border: none; padding: 18px 8px;
+            border-radius: 15px; color: white;
+            font-weight: bold; font-size: 11px;
+            cursor: pointer; transition: 0.3s;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .section { display: none; padding: 20px; animation: fadeIn 0.4s ease; }
+        .active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        h2 { color: var(--chama-amarelo); margin-bottom: 20px; border-left: 5px solid var(--chama-vermelho); padding-left: 15px; }
+
+        .card { background: var(--glass); backdrop-filter: blur(10px); border: 1px solid rgba(255, 215, 0, 0.2); padding: 20px; border-radius: 20px; margin-bottom: 20px; }
+
+        input, select, textarea { width: 100%; padding: 12px; border-radius: 10px; border: none; background: rgba(255, 255, 255, 0.9); color: #333; margin-bottom: 10px; font-size: 16px;}
+
+        .btn-submit { width: 100%; padding: 15px; border-radius: 10px; border: none; background: var(--btn-gradiente); color: white; font-weight: bold; cursor: pointer; text-transform: uppercase; }
+        .btn-back { background: transparent; color: #fff; border: 1px solid var(--chama-amarelo); padding: 10px; width: 100%; margin-top: 10px; border-radius: 10px; cursor: pointer; }
+
+        .item-dinamico { background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px; margin-bottom: 10px; position: relative; font-size: 14px;}
+        .btn-delete { position: absolute; right: 10px; top: 10px; background: #ff4500; color: white; border: none; border-radius: 5px; padding: 5px 10px; cursor: pointer; font-size: 10px; }
+    </style>
+</head>
+<body>
+
+<div id="app-container">
+    
+    <div id="home" class="section active">
+        <div class="header">
+            <img src="1000717607.jpg" alt="Logo Ágape">
+            <h1>Ministério Ágape</h1>
+            <p>AD Central em Porto da Pedra</p>
+        </div>
+        <div class="grid-menu">
+            <button class="btn-nav" onclick="abrir('live')">📺 Culto ao Vivo</button>
+            <button class="btn-nav" onclick="abrir('agenda')">📅 Prog. Semanal</button>
+            <button class="btn-nav" onclick="abrir('grupos')">🌱 Grupos de Crescimento</button>
+            <button class="btn-nav" onclick="abrir('cursos')">📚 Curso e Esporte</button>
+            <button class="btn-nav" onclick="abrir('eventos')">✨ Eventos</button>
+            <button class="btn-nav" onclick="abrir('oracao')">🙏 Pedir Oração</button>
+            <button class="btn-nav" onclick="abrir('voluntario')">🙋 Voluntário</button>
+            <button class="btn-nav" onclick="abrir('pastor')">👨‍🏫 Pastor</button>
+            <button class="btn-nav" onclick="abrir('missionaria')">👩‍💼 Missionária</button>
+            <button class="btn-nav" onclick="abrir('social')">🤝 Obra Social</button>
+            <button class="btn-nav" onclick="abrir('aniversariantes')">🎂 Aniversariantes</button>
+            <button class="btn-nav" onclick="abrir('canais')">📱 Nossos Canais</button>
+            <button class="btn-nav" onclick="abrir('oferta')" style="grid-column: span 2;">❤️ Oferta de Amor</button>
+            <button class="btn-nav" style="grid-column: span 2; background: #009EE3;" onclick="window.open('https://mpago.la/1NkgGhe')">💙 Apoiar Projeto APPagape</button>
+        </div>
+    </div>
+
+    <div id="grupos" class="section">
+        <h2>🌱 Grupos de Crescimento</h2>
+        <div class="card">
+            <select id="selGrupo">
+                <option>1- ASAFE</option><option>2- ABISAI</option><option>3- ALFA E ÔMEGA</option>
+                <option>4- ADORADORAS DO REI</option><option>5- BELÉM</option><option>6- CALEBE</option>
+                <option>7- CONECTADOS PELA PALAVRA</option><option>8- DINAMUS</option><option>9- EMAÚS</option>
+                <option>10- EMANUEL</option><option>11- FLORECER</option><option>12- GÊNESIS</option>
+                <option>13- HEBRON</option><option>14- JOSUÉ</option><option>15- LAGOINHA</option>
+                <option>16- SAL DA TERRA</option><option>17- VALENTES DE DAVI</option><option>18- OUTROS</option>
+            </select>
+            <input type="text" id="nomeGrupo" placeholder="Seu Nome">
+            <button class="btn-submit" onclick="registrar('grupos_db', 'selGrupo', 'nomeGrupo', '')">Quero Participar</button>
+        </div>
+        <div id="listaGrupos"></div>
+        <button class="btn-back" onclick="abrir('home')">Voltar</button>
+    </div>
+
+    <div id="oracao" class="section">
+        <h2>🙏 Pedir Oração</h2>
+        <div class="card">
+            <select id="oraArea">
+                <option>Saúde</option><option>Financeira</option><option>Sentimental</option><option>Libertação</option><option>Outras</option>
+            </select>
+            <input type="text" id="oraNome" placeholder="Seu Nome">
+            <textarea id="oraMsg" placeholder="Seu Pedido..."></textarea>
+            <button class="btn-submit" onclick="registrar('oracao_db', 'oraArea', 'oraNome', 'oraMsg')">Enviar Pedido</button>
+        </div>
+        <div id="listaOracao"></div>
+        <button class="btn-back" onclick="abrir('home')">Voltar</button>
+    </div>
+
+    <div id="aniversariantes" class="section">
+        <h2>🎂 Aniversariantes</h2>
+        <div class="card">
+            <input type="text" id="aniNome" placeholder="Nome">
+            <input type="text" id="aniData" placeholder="Dia/Mês">
+            <button class="btn-submit" onclick="registrar('anis_db', '', 'aniNome', 'aniData')">Cadastrar</button>
+        </div>
+        <div id="listaAniversariantes"></div>
+        <button class="btn-back" onclick="abrir('home')">Voltar</button>
+    </div>
+
+    <div id="eventos" class="section">
+        <h2>✨ Eventos</h2>
+        <div class="card">
+            <input type="text" id="evNome" placeholder="Evento">
+            <input type="text" id="evData" placeholder="Data/Hora">
+            <input type="text" id="evMaps" placeholder="Link Google Maps">
+            <button class="btn-submit" onclick="registrar('ev_db', 'evData', 'evNome', 'evMaps')">Salvar Evento</button>
+        </div>
+        <div id="listaEventos"></div>
+        <button class="btn-back" onclick="abrir('home')">Voltar</button>
+    </div>
+
+    <div id="canais" class="section">
+        <h2>📱 Nossos Canais</h2>
+        <div class="card">
+            <button class="btn-submit" style="background:#f00; margin-bottom:10px" onclick="window.open('https://youtube.com/@FalaPreciosa')">📺 YouTube - Fala Preciosa</button>
+            <button class="btn-submit" style="background:#E1306C; margin-bottom:10px" onclick="window.open('https://instagram.com/ad_ministerioagape')">📸 Instagram</button>
+            <button class="btn-submit" style="background:#4267B2" onclick="window.open('https://facebook.com/AdMinistAgape')">🔵 Facebook</button>
+        </div>
+        <button class="btn-back" onclick="abrir('home')">Voltar</button>
+    </div>
+
+    <div id="agenda" class="section">
+        <h2>📅 Programação Semanal</h2>
+        <div class="card">
+            <p><b>DOM:</b> 09h EBD | 19h Culto</p><hr><br>
+            <p><b>SEG:</b> 19h Libertação</p><hr><br>
+            <p><b>TER:</b> 08h Consagração</p><hr><br>
+            <p><b>QUA:</b> 19h Palavra</p><hr><br>
+            <p><b>SEX:</b> 19:30 Família</p>
+        </div>
+        <button class="btn-back" onclick="abrir('home')">Voltar</button>
+    </div>
+
+    <div id="missionaria" class="section">
+        <h2>👩‍💼 Missionária</h2>
+        <button class="btn-submit" style="background:#25D366" onclick="window.open('https://wa.me/5521982476428')">WhatsApp Missionária</button>
+        <button class="btn-back" onclick="abrir('home')">Voltar</button>
+    </div>
+    <div id="pastor" class="section">
+        <h2>👨‍🏫 Pastor</h2>
+        <button class="btn-submit" style="background:#25D366" onclick="window.open('https://wa.me/5521980194805')">WhatsApp Pastor</button>
+        <button class="btn-back" onclick="abrir('home')">Voltar</button>
+    </div>
+
+    <div id="cursos" class="section">
+        <h2>📚 Cursos</h2>
+        <div class="card"><select id="c1"><option>Corte e Costura</option><option>Defesa Pessoal</option></select>
+        <input id="c2" placeholder="Nome"><button class="btn-submit" onclick="registrar('cur_db','c1','c2','')">Inscrever</button></div>
+        <div id="listaCursos"></div><button class="btn-back" onclick="abrir('home')">Voltar</button>
+    </div>
+    <div id="voluntario" class="section">
+        <h2>🙋 Voluntário</h2>
+        <div class="card"><select id="v1"><option>Obreiros</option><option>Cantina</option><option>Infantil</option></select>
+        <input id="v2" placeholder="Nome"><button class="btn-submit" onclick="registrar('vol_db','v1','v2','')">Candidatar</button></div>
+        <div id="listaVoluntario"></div><button class="btn-back" onclick="abrir('home')">Voltar</button>
+    </div>
+    <div id="social" class="section">
+        <h2>🤝 Obra Social</h2>
+        <div class="card"><input id="s1" placeholder="Seu Nome"><textarea id="s2" placeholder="Sua Mensagem"></textarea>
+        <button class="btn-submit" onclick="registrar('soc_db','','s1','s2')">Enviar</button></div>
+        <div id="listaSocial"></div><button class="btn-back" onclick="abrir('home')">Voltar</button>
+    </div>
+    <div id="oferta" class="section">
+        <h2>❤️ Oferta de Amor</h2>
+        <div class="card" style="text-align:center">PIX CNPJ: 07438605000108 <br><br> <button class="btn-submit" onclick="alert('Chave Copiada!')">Copiar Chave</button></div>
+        <button class="btn-back" onclick="abrir('home')">Voltar</button>
+    </div>
+    <div id="live" class="section">
+        <h2>📺 Culto ao Vivo</h2>
+        <div class="card"><input type="text" id="liveUrl" placeholder="Link YouTube" oninput="atualizarLive()"><iframe id="liveFrame" width="100%" height="200" src="" frameborder="0" allowfullscreen></iframe></div>
+        <button class="btn-back" onclick="abrir('home')">Voltar</button>
+    </div>
+
+</div>
+
+<script>
+    function abrir(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        window.scrollTo(0,0);
+        const listas = {
+            'grupos': 'grupos_db', 'oracao': 'oracao_db', 'aniversariantes': 'anis_db', 
+            'eventos': 'ev_db', 'cursos': 'cur_db', 'voluntario': 'vol_db', 'social': 'soc_db'
+        };
+        if(listas[id]) render(listas[id], id);
+    }
+
+    function registrar(db, f1, f2, f3) {
+        const v1 = f1 ? document.getElementById(f1).value : '';
+        const v2 = f2 ? document.getElementById(f2).value : '';
+        const v3 = f3 ? document.getElementById(f3).value : '';
+        if(!v2) return alert("Preencha os campos!");
+        const dados = JSON.parse(localStorage.getItem(db) || '[]');
+        dados.push({id: Date.now(), v1, v2, v3});
+        localStorage.setItem(db, JSON.stringify(dados));
+        alert("Sucesso!");
+        abrir(document.querySelector('.section.active').id);
+    }
+
+    function render(db, secao) {
+        const container = document.getElementById('lista' + secao.charAt(0).toUpperCase() + secao.slice(1));
+        const dados = JSON.parse(localStorage.getItem(db) || '[]');
+        container.innerHTML = dados.map(d => `
+            <div class="item-dinamico">
+                <strong>${d.v1} ${d.v2}</strong><br><small>${d.v3}</small>
+                ${d.v3.includes('http') ? `<br><a href="${d.v3}" target="_blank" style="color:yellow">Link</a>` : ''}
+                <button class="btn-delete" onclick="remover('${db}','${secao}',${d.id})">X</button>
+            </div>
+        `).join('');
+    }
+
+    function remover(db, secao, id) {
+        let dados = JSON.parse(localStorage.getItem(db));
+        dados = dados.filter(x => x.id !== id);
+        localStorage.setItem(db, JSON.stringify(dados));
+        render(db, secao);
+    }
+
+    function atualizarLive() {
+        const url = document.getElementById('liveUrl').value;
+        let id = url.includes('v=') ? url.split('v=')[1].split('&')[0] : url.split('/').pop();
+        if(id) document.getElementById('liveFrame').src = "https://www.youtube.com/embed/" + id;
+    }
+</script>
+</body>
+</html>
